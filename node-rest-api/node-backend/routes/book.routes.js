@@ -12,7 +12,7 @@ bookRoute.route('/').get((req, res) => {
     .catch((error) => {
       console.error(`Could not get books: ${error}`);
   })
-})
+});
 
 // Add a book
 bookRoute.route('/add-book').post((req, res, next) => {
@@ -22,11 +22,12 @@ bookRoute.route('/add-book').post((req, res, next) => {
   })
   .catch((error) => {
     console.error(`Could not save book: ${error}`);
-  })
+  });
+});
 
   //Delete a book
   bookRoute.route('/delete-book/:id').delete((req, res) => {
-    console.log('Preparing to delete: ${req.params.id}');
+    console.log(`Preparing to delete: ${req.params.id}`);
     Book.findByIdAndRemove(req.params.id).then(() => {
       console.log('Book deleted successfully');
       res.status(200);
@@ -35,6 +36,6 @@ bookRoute.route('/add-book').post((req, res, next) => {
       console.error(`Could not delete book: ${error}`);
     })
   });
-});
+
 
 module.exports = bookRoute;

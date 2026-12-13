@@ -22,7 +22,7 @@ export class BooksListComponent implements OnInit {
   onDelete(id:any): any {
     this.crudService.DeleteBook(id)
     .subscribe(res => {
-      console.log(res);
+      console.log(res)
       })
     location.reload();
   }
